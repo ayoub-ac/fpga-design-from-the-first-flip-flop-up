@@ -1,0 +1,16 @@
+[tasks]
+good
+
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+ghdl --std=08 skid.vhd skid_check.vhd -e skid_check
+prep -top skid_check
+
+[files]
+FPGA/rtl/skid.vhd
+FPGA/formal/skid_check.vhd

@@ -1,0 +1,19 @@
+[tasks]
+good
+bad
+
+[options]
+mode prove
+depth 12
+
+[engines]
+smtbmc yices
+
+[script]
+good: ghdl --std=08 -gFAIR=true arbiter.vhd arbiter.psl -e arbiter
+bad: ghdl --std=08 -gFAIR=false arbiter.vhd arbiter.psl -e arbiter
+prep -top arbiter
+
+[files]
+FPGA/rtl/arbiter.vhd
+FPGA/formal/arbiter.psl

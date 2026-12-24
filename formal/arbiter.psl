@@ -1,0 +1,32 @@
+vunit arbiter_rules (arbiter(rtl)) {
+  default clock is rising_edge(clk);
+
+  -- [safe
+  -- at most one grant
+  assert always grant = "0000" or grant = "0001" or grant = "0010"
+             or grant = "0100" or grant = "1000";
+
+  -- no grant without a request in the cycle before
+  assert always {true; true} |->
+    (grant and not prev(req)) = "0000";
+
+  -- some request, some grant
+  assert always (req /= "0000") -> next (grant /= "0000");
+  -- ]safe
+
+  -- [wait
+  -- a request that stays is served within four cycles
+  assert always {req(3) = '1' [*4]} |=>
+    grant(3) = '1' or prev(grant(3)) = '1'
+    or prev(grant(3), 2) = '1' or prev(grant(3), 3) = '1';
+  -- ]wait
+  assert always {req(0) = '1' [*4]} |=>
+    grant(0) = '1' or prev(grant(0)) = '1'
+    or prev(grant(0), 2) = '1' or prev(grant(0), 3) = '1';
+  assert always {req(1) = '1' [*4]} |=>
+    grant(1) = '1' or prev(grant(1)) = '1'
+    or prev(grant(1), 2) = '1' or prev(grant(1), 3) = '1';
+  assert always {req(2) = '1' [*4]} |=>
+    grant(2) = '1' or prev(grant(2)) = '1'
+    or prev(grant(2), 2) = '1' or prev(grant(2), 3) = '1';
+}

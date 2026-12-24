@@ -1,0 +1,6 @@
+__pycache__/
+results/*
+!results/.keep
+*.jou
+*.log
+out/

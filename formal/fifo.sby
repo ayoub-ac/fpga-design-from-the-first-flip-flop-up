@@ -1,0 +1,16 @@
+[tasks]
+good
+
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+ghdl --std=08 fifo.vhd fifo_check.vhd -e fifo_check
+prep -top fifo_check
+
+[files]
+FPGA/rtl/fifo.vhd
+FPGA/formal/fifo_check.vhd
